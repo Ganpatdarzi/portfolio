@@ -95,6 +95,16 @@ const projects = [
     github: "https://github.com/Ganpatdarzi/game1",
     gradient: "from-purple-500 via-pink-500 to-rose-500",
   },
+  {
+    id: 9,
+    name: "Event Bridge",
+    type: "Web App",
+    description: "Multi-vendor event marketplace where university societies publish one service request, compare structured quotations from verified vendors side by side, and record decisions with an audit trail.",
+    tech: ["React", "Express", "PostgreSQL", "Tailwind CSS"],
+    live: "https://event-bridge-vb33.vercel.app/",
+    github: null,
+    gradient: "from-indigo-500 via-blue-600 to-sky-500",
+  },
 ];
 
 const filters = ["All", "Web App", "Mobile App", "Backend"];
