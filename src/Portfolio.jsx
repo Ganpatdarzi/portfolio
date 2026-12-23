@@ -1,14 +1,127 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
+
+const FORMSPREE_ID = import.meta.env.VITE_FORMSPREE_ID || "mdajollo";
+const EMAIL = "ganpatrai112@gmail.com";
+
+const skills = [
+  { name: "React", level: 90 },
+  { name: "JavaScript", level: 90 },
+  { name: "Tailwind CSS", level: 95 },
+  { name: "Java", level: 85 },
+  { name: "Spring Boot", level: 85 },
+  { name: "Flutter", level: 80 },
+  { name: "Dart", level: 80 },
+  { name: "REST APIs", level: 85 },
+];
+
+const projects = [
+  {
+    id: 1,
+    name: "Smart Energy Usage Analyzer",
+    type: "Backend",
+    description: "Java-based system that analyzes household energy consumption and provides smart recommendations to reduce electricity bills.",
+    tech: ["Java", "OOP", "File I/O"],
+    live: null,
+    github: "https://github.com/Ganpatdarzi/SmartEnergyUsageAnalyzer",
+    gradient: "from-amber-400 via-orange-500 to-red-500",
+  },
+  {
+    id: 2,
+    name: "Smart Home System",
+    type: "Backend",
+    description: "IoT-inspired Java simulation for controlling smart home devices with clean OOP architecture and multithreading.",
+    tech: ["Java", "OOP", "Multithreading"],
+    live: null,
+    github: "https://github.com/Ganpatdarzi/SmartHomeSystem",
+    gradient: "from-blue-500 via-cyan-500 to-teal-500",
+  },
+  {
+    id: 3,
+    name: "OOP Project Suite",
+    type: "Backend",
+    description: "Comprehensive demonstration of OOP principles applied to real-world problems with clean, maintainable code.",
+    tech: ["Java", "OOP"],
+    live: null,
+    github: "https://github.com/Ganpatdarzi/OOP-Project",
+    gradient: "from-violet-500 via-purple-500 to-fuchsia-500",
+  },
+  {
+    id: 4,
+    name: "Crust & Crumb Bakery",
+    type: "Web App",
+    description: "Elegant and responsive bakery website with smooth animations and modern design built from scratch.",
+    tech: ["HTML5", "CSS3", "JavaScript"],
+    live: "https://gleeful-raindrop-b7370c.netlify.app",
+    github: null,
+    gradient: "from-orange-400 via-amber-400 to-yellow-400",
+  },
+  {
+    id: 5,
+    name: "BarCode Generator",
+    type: "Web App",
+    description: "Fast, clean web tool to generate scannable barcodes instantly from user input.",
+    tech: ["HTML5", "CSS3", "JavaScript"],
+    live: "https://fanciful-naiad-ba4992.netlify.app",
+    github: "https://github.com/Ganpatdarzi/BarCode",
+    gradient: "from-slate-600 via-gray-700 to-zinc-800",
+  },
+  {
+    id: 6,
+    name: "MedTrack — Medicine Entry System",
+    type: "Web App",
+    description: "Pharmacy management system for adding, tracking, and verifying medicine inventory with database support.",
+    tech: ["HTML5", "CSS3", "JavaScript", "Database"],
+    live: "https://gentle-pastelito-fa098a.netlify.app",
+    github: null,
+    gradient: "from-emerald-400 via-teal-500 to-cyan-500",
+  },
+  {
+    id: 7,
+    name: "ScanMate — Scanner & Generator",
+    type: "Mobile App",
+    description: "Cross-platform Flutter app to generate and read QR/Barcodes with clean mobile-first design.",
+    tech: ["Flutter", "Dart"],
+    live: "https://glittery-cat-89c3b5.netlify.app",
+    github: "https://github.com/Ganpatdarzi/scann",
+    gradient: "from-cyan-400 via-sky-500 to-blue-500",
+  },
+  {
+    id: 8,
+    name: "Flutter Mini Game",
+    type: "Mobile App",
+    description: "Engaging and responsive mobile game built with Flutter featuring smooth animations and game logic.",
+    tech: ["Flutter", "Dart", "Game Logic"],
+    live: "https://fabulous-duckanoo-a8cffb.netlify.app",
+    github: "https://github.com/Ganpatdarzi/game1",
+    gradient: "from-purple-500 via-pink-500 to-rose-500",
+  },
+];
+
+const filters = ["All", "Web App", "Mobile App", "Backend"];
 
 export default function Portfolio() {
-  const [darkMode, setDarkMode] = useState(false);
+  const [darkMode, setDarkMode] = useState(() => {
+    const saved = localStorage.getItem("theme");
+    if (saved === "dark" || saved === "light") return saved === "dark";
+    return window.matchMedia("(prefers-color-scheme: dark)").matches;
+  });
   const [activeFilter, setActiveFilter] = useState("All");
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [formData, setFormData] = useState({ name: "", email: "", message: "" });
-  const [formStatus, setFormStatus] = useState("");
+  const [formStatus, setFormStatus] = useState(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [emailCopied, setEmailCopied] = useState(false);
+
+  useEffect(() => {
+    localStorage.setItem("theme", darkMode ? "dark" : "light");
+    document.documentElement.classList.toggle("dark", darkMode);
+  }, [darkMode]);
+
+  useEffect(() => {
+    if (!emailCopied) return;
+    const timer = setTimeout(() => setEmailCopied(false), 2000);
+    return () => clearTimeout(timer);
+  }, [emailCopied]);
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 50);
@@ -16,153 +129,65 @@ export default function Portfolio() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const skills = [
-    { name: "React", level: 90 },
-    { name: "JavaScript", level: 90 },
-    { name: "Tailwind CSS", level: 95 },
-    { name: "Java", level: 85 },
-    { name: "Spring Boot", level: 85 },
-    { name: "Flutter", level: 80 },
-    { name: "Dart", level: 80 },
-    { name: "REST APIs", level: 85 },
-  ];
-
-  const projects = [
-    {
-      id: 1,
-      name: "Smart Energy Usage Analyzer",
-      type: "Backend",
-      description: "Java-based system that analyzes household energy consumption and provides smart recommendations to reduce electricity bills.",
-      tech: ["Java", "OOP", "File I/O"],
-      live: null,
-      github: "https://github.com/Ganpatdarzi/SmartEnergyUsageAnalyzer",
-      status: "Completed",
-      gradient: "from-amber-400 via-orange-500 to-red-500",
-    },
-    {
-      id: 2,
-      name: "Smart Home System",
-      type: "Backend",
-      description: "IoT-inspired Java simulation for controlling smart home devices with clean OOP architecture and multithreading.",
-      tech: ["Java", "OOP", "Multithreading"],
-      live: null,
-      github: "https://github.com/Ganpatdarzi/SmartHomeSystem",
-      status: "Completed",
-      gradient: "from-blue-500 via-cyan-500 to-teal-500",
-    },
-    {
-      id: 3,
-      name: "OOP Project Suite",
-      type: "Backend",
-      description: "Comprehensive demonstration of OOP principles applied to real-world problems with clean, maintainable code.",
-      tech: ["Java", "OOP"],
-      live: null,
-      github: "https://github.com/Ganpatdarzi/OOP-Project",
-      status: "Completed",
-      gradient: "from-violet-500 via-purple-500 to-fuchsia-500",
-    },
-    {
-      id: 4,
-      name: "Crust & Crumb Bakery",
-      type: "Web App",
-      description: "Elegant and responsive bakery website with smooth animations and modern design built from scratch.",
-      tech: ["HTML5", "CSS3", "JavaScript"],
-      live: "https://gleeful-raindrop-b7370c.netlify.app",
-      github: null,
-      status: "Live",
-      gradient: "from-orange-400 via-amber-400 to-yellow-400",
-    },
-    {
-      id: 5,
-      name: "BarCode Generator",
-      type: "Web App",
-      description: "Fast, clean web tool to generate scannable barcodes instantly from user input.",
-      tech: ["HTML5", "CSS3", "JavaScript"],
-      live: "https://fanciful-naiad-ba4992.netlify.app",
-      github: "https://github.com/Ganpatdarzi/BarCode",
-      status: "Live",
-      gradient: "from-slate-600 via-gray-700 to-zinc-800",
-    },
-    {
-      id: 6,
-      name: "MedTrack — Medicine Entry System",
-      type: "Web App",
-      description: "Pharmacy management system for adding, tracking, and verifying medicine inventory with database support.",
-      tech: ["HTML5", "CSS3", "JavaScript", "Database"],
-      live: "https://gentle-pastelito-fa098a.netlify.app",
-      github: null,
-      status: "Live",
-      gradient: "from-emerald-400 via-teal-500 to-cyan-500",
-    },
-    {
-      id: 7,
-      name: "ScanMate — Scanner & Generator",
-      type: "Mobile App",
-      description: "Cross-platform Flutter app to generate and read QR/Barcodes with clean mobile-first design.",
-      tech: ["Flutter", "Dart"],
-      live: "https://glittery-cat-89c3b5.netlify.app",
-      github: "https://github.com/Ganpatdarzi/scann",
-      status: "Live",
-      gradient: "from-cyan-400 via-sky-500 to-blue-500",
-    },
-    {
-      id: 8,
-      name: "Flutter Mini Game",
-      type: "Mobile App",
-      description: "Engaging and responsive mobile game built with Flutter featuring smooth animations and game logic.",
-      tech: ["Flutter", "Dart", "Game Logic"],
-      live: "https://fabulous-duckanoo-a8cffb.netlify.app",
-      github: "https://github.com/Ganpatdarzi/game1",
-      status: "Live",
-      gradient: "from-purple-500 via-pink-500 to-rose-500",
-    },
-  ];
-
-  const filters = ["All", "Web App", "Mobile App", "Backend"];
   const filteredProjects = activeFilter === "All" ? projects : projects.filter((p) => p.type === activeFilter);
 
   const theme = darkMode
-    ? { bg: "bg-[#0B1120]", text: "text-slate-200", card: "bg-slate-900/80", border: "border-slate-700", muted: "text-slate-400", soft: "bg-slate-800" }
-    : { bg: "bg-[#F0F9FF]", text: "text-slate-900", card: "bg-white", border: "border-sky-100", muted: "text-slate-600", soft: "bg-sky-50" };
+    ? { bg: "bg-[#0B1120]", text: "text-slate-200", card: "bg-slate-900/80", border: "border-slate-700", muted: "text-slate-400" }
+    : { bg: "bg-[#F0F9FF]", text: "text-slate-900", card: "bg-white", border: "border-sky-100", muted: "text-slate-600" };
 
   const scrollTo = (id) => {
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
     setMenuOpen(false);
   };
 
-  const copyEmail = () => {
-    navigator.clipboard.writeText("ganpatrai112@gmail.com");
-    setEmailCopied(true);
-    setTimeout(() => setEmailCopied(false), 2000);
+  const copyEmail = async () => {
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(EMAIL);
+      } else {
+        const input = document.createElement("textarea");
+        input.value = EMAIL;
+        input.style.position = "fixed";
+        input.style.opacity = "0";
+        document.body.appendChild(input);
+        input.select();
+        const copied = document.execCommand("copy");
+        document.body.removeChild(input);
+        if (!copied) throw new Error("Copy failed");
+      }
+      setEmailCopied(true);
+    } catch {
+      setEmailCopied(false);
+    }
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setIsSubmitting(true);
-    setFormStatus("");
+    setFormStatus(null);
 
     try {
-      const response = await fetch("https://formspree.io/f/mdajollo", {
+      const response = await fetch(`https://formspree.io/f/${FORMSPREE_ID}`, {
         method: "POST",
         body: new FormData(e.target),
         headers: { Accept: "application/json" },
       });
 
       if (response.ok) {
-        setFormStatus("✅ Message sent successfully! I'll reply soon.");
+        setFormStatus({ type: "success", message: "✅ Message sent successfully! I'll reply soon." });
         e.target.reset();
-        setFormData({ name: "", email: "", message: "" });
       } else {
-        setFormStatus("❌ Failed to send. Please try again.");
+        setFormStatus({ type: "error", message: "❌ Failed to send. Please try again." });
       }
-    } catch (error) {
-      setFormStatus("❌ Network error. Please check your connection.");
+    } catch {
+      setFormStatus({ type: "error", message: "❌ Network error. Please check your connection." });
+    } finally {
+      setIsSubmitting(false);
     }
-    setIsSubmitting(false);
   };
 
   return (
-    <div className={`${theme.bg} ${theme.text} min-h-screen font-mono transition-colors duration-500`} style={{ fontFamily: "'JetBrains Mono', monospace" }}>
+    <div className={`${darkMode ? "dark" : ""} ${theme.bg} ${theme.text} min-h-screen transition-colors duration-500`} style={{ fontFamily: "'JetBrains Mono', ui-monospace, SFMono-Regular, monospace" }}>
       
       {/* Background Grid */}
       <div className="fixed inset-0 z-0 opacity-10 pointer-events-none">
@@ -178,15 +203,35 @@ export default function Portfolio() {
             {["About", "Skills", "Projects", "Contact"].map(item => (
               <button key={item} onClick={() => scrollTo(item.toLowerCase())} className="hover:text-green-500 transition-colors">{item}</button>
             ))}
-            <button onClick={() => setDarkMode(!darkMode)} className="text-xl hover:scale-110 transition">{darkMode ? "☀️" : "🌙"}</button>
+            <button onClick={() => setDarkMode(!darkMode)} className="text-xl hover:scale-110 transition" aria-label="Toggle dark mode">{darkMode ? "☀️" : "🌙"}</button>
           </div>
 
-          <button className="md:hidden text-3xl" onClick={() => setMenuOpen(!menuOpen)}>
+          <button
+            className="md:hidden text-3xl"
+            onClick={() => setMenuOpen(!menuOpen)}
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={menuOpen}
+          >
             {menuOpen ? "✕" : "☰"}
           </button>
         </div>
+
+        {menuOpen && (
+          <div className={`md:hidden px-6 pb-5 border-t ${theme.border} ${theme.bg} backdrop-blur-lg`}>
+            <div className="flex flex-col gap-4 pt-4 text-sm font-medium">
+              {["About", "Skills", "Projects", "Contact"].map(item => (
+                <button key={item} onClick={() => scrollTo(item.toLowerCase())} className="text-left hover:text-green-500 transition-colors">{item}</button>
+              ))}
+              <button onClick={() => setDarkMode(!darkMode)} className="flex items-center gap-2 pt-3 border-t border-inherit hover:text-green-500 transition-colors">
+                <span className="text-xl" aria-hidden="true">{darkMode ? "☀️" : "🌙"}</span>
+                <span>{darkMode ? "Light Mode" : "Dark Mode"}</span>
+              </button>
+            </div>
+          </div>
+        )}
       </nav>
 
+      <main>
       {/* Hero */}
       <section id="home" className="relative z-10 min-h-screen flex items-center justify-center px-6 pt-16 pb-20">
         <div className="max-w-4xl text-center">
@@ -194,7 +239,7 @@ export default function Portfolio() {
             Open to Opportunities
           </div>
 
-          <div className="w-40 h-40 mx-auto mb-6 rounded-3xl overflow-hidden border-4 border-white shadow-2xl">
+          <div className="w-40 h-40 mx-auto mb-6 rounded-3xl overflow-hidden border-4 border-white dark:border-slate-700 shadow-2xl">
             <img src="/images/profile.jpg" alt="Ganpat Rai" className="w-full h-full object-cover" />
           </div>
 
@@ -211,11 +256,11 @@ export default function Portfolio() {
 
           {/* Small Icons */}
           <div className="flex justify-center gap-8">
-            <button onClick={copyEmail} className="flex flex-col items-center gap-1.5 group">
+            <button onClick={copyEmail} aria-label="Copy email address" className="flex flex-col items-center gap-1.5 group">
               <div className="w-10 h-10 flex items-center justify-center text-2xl border border-gray-300 dark:border-gray-600 rounded-2xl group-hover:border-green-500 transition-all">
                 ✉️
               </div>
-              <span className="text-xs font-medium text-gray-500 group-hover:text-green-600 transition-colors">
+              <span className="text-xs font-medium text-gray-500 dark:text-slate-400 group-hover:text-green-600 dark:group-hover:text-green-400 transition-colors">
                 {emailCopied ? "Copied ✓" : "Email"}
               </span>
             </button>
@@ -224,14 +269,14 @@ export default function Portfolio() {
               <div className="w-10 h-10 flex items-center justify-center text-2xl border border-gray-300 dark:border-gray-600 rounded-2xl group-hover:border-blue-500 transition-all">
                 💼
               </div>
-              <span className="text-xs font-medium text-gray-500 group-hover:text-blue-600 transition-colors">LinkedIn</span>
+              <span className="text-xs font-medium text-gray-500 dark:text-slate-400 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">LinkedIn</span>
             </a>
 
             <a href="https://github.com/Ganpatdarzi" target="_blank" rel="noopener noreferrer" className="flex flex-col items-center gap-1.5 group">
               <div className="w-10 h-10 flex items-center justify-center text-2xl border border-gray-300 dark:border-gray-600 rounded-2xl group-hover:border-gray-700 transition-all">
                 ⌨
               </div>
-              <span className="text-xs font-medium text-gray-500 group-hover:text-gray-700 transition-colors">GitHub</span>
+              <span className="text-xs font-medium text-gray-500 dark:text-slate-400 group-hover:text-gray-700 dark:group-hover:text-slate-200 transition-colors">GitHub</span>
             </a>
           </div>
         </div>
@@ -240,7 +285,7 @@ export default function Portfolio() {
       {/* About */}
       <section id="about" className="relative z-10 py-20 px-6">
         <div className="max-w-5xl mx-auto">
-          <h2 className="text-4xl font-bold mb-2"><span className="text-green-500">#</span> About Me</h2>
+          <h2 className="text-4xl font-bold mb-2"><span className="text-green-500" aria-hidden="true">#</span> About Me</h2>
           <div className="h-1 w-20 bg-gradient-to-r from-green-400 to-cyan-400 mb-10 rounded" />
 
           <div className="grid md:grid-cols-2 gap-12">
@@ -250,7 +295,7 @@ export default function Portfolio() {
             </div>
 
             <div>
-              <h3 className="text-lg font-semibold mb-5 text-cyan-600">What Makes Me Different</h3>
+              <h3 className="text-lg font-semibold mb-5 text-cyan-600 dark:text-cyan-400">What Makes Me Different</h3>
               <div className="space-y-3">
                 {["Rapid Learner", "End-to-End Developer", "Clean Code Advocate", "Community Active", "Strong Problem Solver"].map((item, i) => (
                   <div key={i} className={`px-5 py-3.5 rounded-2xl border ${theme.border} ${theme.card} text-sm`}>{item}</div>
@@ -264,7 +309,7 @@ export default function Portfolio() {
       {/* Skills */}
       <section id="skills" className="relative z-10 py-20 px-6">
         <div className="max-w-5xl mx-auto">
-          <h2 className="text-4xl font-bold mb-2"><span className="text-green-500">#</span> Skills & Stack</h2>
+          <h2 className="text-4xl font-bold mb-2"><span className="text-green-500" aria-hidden="true">#</span> Skills & Stack</h2>
           <div className="h-1 w-20 bg-gradient-to-r from-green-400 to-cyan-400 mb-10 rounded" />
 
           <div className="grid md:grid-cols-2 gap-6">
@@ -286,7 +331,7 @@ export default function Portfolio() {
       {/* Projects - More Attractive with Colors */}
       <section id="projects" className="relative z-10 py-20 px-6">
         <div className="max-w-6xl mx-auto">
-          <h2 className="text-4xl font-bold mb-2"><span className="text-green-500">#</span> Featured Projects</h2>
+          <h2 className="text-4xl font-bold mb-2"><span className="text-green-500" aria-hidden="true">#</span> Featured Projects</h2>
           <div className="h-1 w-20 bg-gradient-to-r from-green-400 to-cyan-400 mb-10 rounded" />
 
           <div className="flex flex-wrap gap-3 mb-10">
@@ -331,12 +376,12 @@ export default function Portfolio() {
 
                   <div className="flex gap-4 text-sm font-medium">
                     {p.live && (
-                      <a href={p.live} target="_blank" rel="noopener noreferrer" className="text-green-600 hover:text-green-700 flex items-center gap-1">
+                      <a href={p.live} target="_blank" rel="noopener noreferrer" className="text-green-600 dark:text-green-400 hover:text-green-700 dark:hover:text-green-300 flex items-center gap-1">
                         🔗 Live Demo
                       </a>
                     )}
                     {p.github && (
-                      <a href={p.github} target="_blank" rel="noopener noreferrer" className="text-sky-600 hover:text-sky-700 flex items-center gap-1">
+                      <a href={p.github} target="_blank" rel="noopener noreferrer" className="text-sky-600 dark:text-sky-400 hover:text-sky-700 dark:hover:text-sky-300 flex items-center gap-1">
                         ⌨ View Code
                       </a>
                     )}
@@ -351,23 +396,29 @@ export default function Portfolio() {
       {/* Contact */}
       <section id="contact" className="relative z-10 py-20 px-6">
         <div className="max-w-3xl mx-auto">
-          <h2 className="text-4xl font-bold text-center mb-3"><span className="text-green-500">#</span> Let's Work Together</h2>
+          <h2 className="text-4xl font-bold text-center mb-3"><span className="text-green-500" aria-hidden="true">#</span> Let's Work Together</h2>
           <p className="text-center text-gray-600 dark:text-gray-400 mb-10">Have a project in mind? Feel free to reach out.</p>
 
           <form onSubmit={handleSubmit} className={`p-8 rounded-3xl border ${theme.border} ${theme.card}`}>
-            <input type="text" name="name" placeholder="Your Name" value={formData.name} onChange={(e) => setFormData({ ...formData, name: e.target.value })} className={`w-full px-5 py-4 rounded-2xl border ${theme.border} mb-4 focus:outline-none focus:border-green-400`} required />
-            <input type="email" name="email" placeholder="Your Email Address" value={formData.email} onChange={(e) => setFormData({ ...formData, email: e.target.value })} className={`w-full px-5 py-4 rounded-2xl border ${theme.border} mb-4 focus:outline-none focus:border-green-400`} required />
-            <textarea name="message" placeholder="Write your message here..." rows="5" value={formData.message} onChange={(e) => setFormData({ ...formData, message: e.target.value })} className={`w-full px-5 py-4 rounded-2xl border ${theme.border} mb-6 focus:outline-none focus:border-green-400 resize-y`} required />
+            <input type="text" name="name" placeholder="Your Name" className={`w-full px-5 py-4 rounded-2xl border ${theme.border} mb-4 focus:outline-none focus:border-green-400`} required />
+            <input type="email" name="email" placeholder="Your Email Address" className={`w-full px-5 py-4 rounded-2xl border ${theme.border} mb-4 focus:outline-none focus:border-green-400`} required />
+            <textarea name="message" placeholder="Write your message here..." rows="5" className={`w-full px-5 py-4 rounded-2xl border ${theme.border} mb-6 focus:outline-none focus:border-green-400 resize-y`} required />
             
-            <button type="submit" disabled={isSubmitting} className="w-full py-4 bg-gradient-to-r from-green-500 to-cyan-500 text-white font-semibold rounded-2xl transition hover:brightness-110">
+            <button type="submit" disabled={isSubmitting} className="w-full py-4 bg-gradient-to-r from-green-500 to-cyan-500 text-white font-semibold rounded-2xl transition hover:brightness-110 disabled:opacity-60 disabled:cursor-not-allowed">
               {isSubmitting ? "Sending..." : "Send Message"}
             </button>
+            {formStatus && (
+              <p role="status" aria-live="polite" className={`mt-4 text-center text-sm font-medium ${formStatus.type === "success" ? "text-green-600 dark:text-green-400" : "text-red-600 dark:text-red-400"}`}>
+                {formStatus.message}
+              </p>
+            )}
           </form>
         </div>
       </section>
+      </main>
 
       <footer className={`py-12 text-center text-sm ${theme.muted} border-t ${theme.border}`}>
-        © 2025 Ganpat Rai • Crafted with passion in Sindh, Pakistan
+        © {new Date().getFullYear()} Ganpat Rai • Crafted with passion in Sindh, Pakistan
       </footer>
     </div>
   );
