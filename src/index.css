@@ -1,7 +1,134 @@
+@import './styles/tokens.css';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-html {
-  scroll-padding-top: 5.5rem;
+@layer base {
+  html {
+    scroll-padding-top: 5.5rem;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-canvas text-ink font-sans antialiased;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-tight;
+  }
+
+  ::selection {
+    background: rgb(var(--accent) / 0.35);
+    color: rgb(var(--ink));
+  }
+
+  ::-webkit-scrollbar {
+    width: 9px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: rgb(var(--bg));
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgb(var(--line));
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgb(var(--accent) / 0.7);
+  }
+}
+
+@layer utilities {
+  /* Subtle glassmorphism on dark surfaces */
+  .glass-panel {
+    background: linear-gradient(
+      145deg,
+      rgb(var(--surface) / 0.82),
+      rgb(var(--bg) / 0.72)
+    );
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgb(var(--line) / 0.9);
+    box-shadow: 0 24px 64px -32px rgb(0 0 0 / 0.75), inset 0 1px 0 rgb(255 255 255 / 0.05);
+  }
+
+  .glass-subtle {
+    background: rgb(var(--surface) / 0.55);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgb(var(--line) / 0.75);
+  }
+
+  /* Technical grid — static to avoid continuous repaints */
+  .animated-grid {
+    background-image:
+      linear-gradient(to right, rgb(var(--grid-line) / 0.12) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(var(--grid-line) / 0.12) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse 80% 65% at 50% 30%, black 25%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 80% 65% at 50% 30%, black 25%, transparent 100%);
+  }
+
+  .gradient-text {
+    background: linear-gradient(110deg, rgb(var(--ink)) 0%, rgb(var(--accent)) 55%, rgb(var(--accent-2)) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .accent-gradient {
+    background: linear-gradient(110deg, rgb(var(--accent)) 0%, rgb(var(--accent-2)) 100%);
+  }
+
+  .focus-ring {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2 focus-visible:ring-offset-canvas;
+  }
+
+  .surface-border {
+    border-color: rgb(var(--line) / 0.9);
+  }
+
+  .hover-glow {
+    transition: border-color 0.3s ease, box-shadow 0.35s ease, transform 0.35s ease;
+  }
+
+  .hover-glow:hover {
+    border-color: rgb(var(--accent) / 0.4);
+    box-shadow: 0 24px 64px -32px rgb(0 0 0 / 0.75), 0 0 32px -20px rgb(var(--accent) / 0.3);
+  }
+
+  /* Backwards-compatible aliases for existing shared primitives */
+  .glass {
+    @apply glass-subtle;
+  }
+
+  .glass-strong {
+    @apply glass-panel;
+  }
+
+  .grid-surface {
+    @apply animated-grid;
+  }
+
+  .text-gradient {
+    @apply gradient-text;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
