@@ -86,6 +86,18 @@ export const projects = [
   },
   {
     id: 8,
+    slug: 'todo-list-app',
+    name: 'Todo List App',
+    type: 'Mobile App',
+    description: 'Simple and intuitive Flutter app for managing daily tasks with a clean user interface.',
+    tech: ['Flutter', 'Dart' , 'Firebase'],
+    live: 'https://todoapp-2c313.web.app',
+    github: '',
+    gradient: 'from-purple-500 via-pink-500 to-rose-500',
+    image: '/images/project-todo-list-app.png',
+  },
+  {
+    id: 9,
     slug: 'flutter-mini-game',
     name: 'Flutter Mini Game',
     type: 'Mobile App',
@@ -97,7 +109,7 @@ export const projects = [
     image: '/images/project-flutter-mini-game.png',
   },
   {
-    id: 9,
+    id: 10,
     slug: 'event-bridge',
     name: 'Event Bridge',
     type: 'Web App',
@@ -109,7 +121,7 @@ export const projects = [
     image: '/images/project-event-bridge.png',
   },
   {
-    id: 10,
+    id: 11,
     slug: 'denning-nexus',
     name: 'Denning Nexus',
     type: 'Web App',
