@@ -63,13 +63,21 @@ export default function About() {
               <div className="space-y-6">
                 {education.map((entry) => (
                   <GlassPanel key={entry.title} className="p-6">
-                    <h3 className="font-display text-lg font-semibold text-ink">{entry.title}</h3>
+                    <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
+                      <h3 className="font-display text-lg font-semibold text-ink">{entry.title}</h3>
+                      {entry.period && <span className="font-mono text-xs text-secondary">{entry.period}</span>}
+                    </div>
+                    {entry.organization && <p className="mt-1 text-sm text-primary">{entry.organization}</p>}
                     {entry.description && <p className="mt-2 text-sm text-muted">{entry.description}</p>}
                   </GlassPanel>
                 ))}
                 {achievements.map((entry) => (
                   <GlassPanel key={entry.title} className="p-6">
-                    <h3 className="font-display text-lg font-semibold text-ink">{entry.title}</h3>
+                    <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
+                      <h3 className="font-display text-lg font-semibold text-ink">{entry.title}</h3>
+                      {entry.period && <span className="font-mono text-xs text-secondary">{entry.period}</span>}
+                    </div>
+                    {entry.organization && <p className="mt-1 text-sm text-primary">{entry.organization}</p>}
                     {entry.description && <p className="mt-2 text-sm text-muted">{entry.description}</p>}
                   </GlassPanel>
                 ))}

@@ -1,23 +1,28 @@
-import { University } from "lucide-react";
-
 /**
- * Verified experience, education, and achievements are not yet published.
- * Add real entries here when available; the Experience page renders only
- * populated sections and never displays fabricated placeholder records.
+ * Verified experience, education, and achievements.
+ * The Experience and About pages render only populated sections.
  */
 export const experience = [
   {
-    company: "Codewave",
-    position: "Full Stack Developer",
-    duration: "2 months",
-    description: "Developed and maintained web applications using React, Node.js, and MongoDB."
+    title: 'Full Stack Developer',
+    organization: 'Codewave',
+    period: '2 months',
+    description: 'Developed and maintained web applications using React, Node.js, and MongoDB.',
   },
   {
-    company: "Gexton Education",
-    position: "Java Developer Intern",
-    duration: "1 months",
-    description: "Worked on developing and testing Java applications, collaborating with senior developers to enhance functionality and performance."
-  }
+    title: 'Java Developer Intern',
+    organization: 'Gexton Education',
+    period: '1 month',
+    description: 'Worked on developing and testing Java applications, collaborating with senior developers to enhance functionality and performance.',
+  },
 ];
-export const education = ["University of Mehran ", "Bachelor of Engineering in Software Engineering", "2024 - 2028"];
+
+export const education = [
+  {
+    title: 'Bachelor of Engineering in Software Engineering',
+    organization: 'University of Mehran',
+    period: '2024 - 2028',
+  },
+];
+
 export const achievements = [];
